@@ -119,15 +119,15 @@ heart:`<path d="M150 224C70 172 48 130 60 92 74 50 128 46 150 88 172 46 226 50 2
 hand:`<rect x="102" y="24" width="34" height="122" rx="17" transform="rotate(-13 119 130)" fill="#ffd9b0"/><rect x="152" y="24" width="34" height="122" rx="17" transform="rotate(13 169 130)" fill="#ffd9b0"/><path d="M88 138C88 116 110 112 146 112S206 116 206 146V176C206 206 190 214 146 214S88 200 88 176Z" fill="#ffd9b0"/><path d="M176 114C200 118 206 126 206 146V176C206 206 190 214 146 214 176 200 184 170 176 114Z" fill="#eaa877" stroke="none"/><path d="M88 138C88 116 110 112 146 112S206 116 206 146V176C206 206 190 214 146 214S88 200 88 176Z" fill="none"/><rect x="146" y="120" width="28" height="50" rx="14" fill="#ffd9b0"/><rect x="176" y="122" width="26" height="46" rx="13" fill="#ffd9b0"/><rect x="82" y="148" width="86" height="30" rx="15" transform="rotate(12 120 160)" fill="#ffe6cc"/><path d="M96 208H198V240H96Z" fill="#d92b3f"/><path d="M90 200H204V218H90Z" fill="#fffaf0"/>`};
 const art=c=>glass(c.p)+`<svg viewBox="-12 0 324 256" aria-hidden="true"><g stroke="#22121f" stroke-width="5" stroke-linejoin="round">${D[c.d]}</g></svg>`;
 const M=[
-{n:'몸으로 말해요',f:'오래 참음',d:'whale',p:'gold',t:30,h:'성경 이야기를 말없이 몸으로만 표현하세요.',w:'30초 안에 맞히면 성공',q:['도전자만 제시어 보기',1,['노아의 방주','다윗과 골리앗','요나와 큰 물고기','모세와 갈라진 홍해','사자 굴 속의 다니엘','동방박사와 별','물 위를 걷는 베드로','뽕나무에 올라간 삭개오']]},
-{n:'칭찬 폭탄',f:'자비',d:'heart',p:'rose',t:20,h:'옆 사람을 3가지 칭찬하세요.',w:'20초 안에 3가지 성공'},
-{n:'가위바위보',f:'절제',d:'hand',p:'vio',h:'목사님 또는 지정한 사람과 대결하세요.',w:'3판 2선승이면 성공'},
-{n:'내 이름 삼행시',f:'온유',d:'scroll',p:'red',t:30,h:'자기 이름으로 삼행시를 지으세요.',w:'30초 안에 지으면 성공'},
-{n:'막내 삼행시',f:'사랑',d:'baby',p:'teal',t:30,h:'우리 가족 중 가장 어린 사람 이름으로 축복하는 삼행시를 지으세요.',w:'30초 안에 지으면 성공'},
-{n:'감사 다섯',f:'양선',d:'candles',p:'blue',t:20,h:'올해 감사했던 일 5가지를 말하세요.',w:'20초 안에 5가지 성공'},
-{n:'수도 다섯',f:'충성',d:'globe',p:'gold',t:60,h:'나라와 수도 5개를 말하세요. “한국 수도 서울”',w:'1분 안에 5개 성공'},
-{n:'허밍 찬양',f:'희락',d:'bird',p:'teal',t:10,h:'찬양을 허밍으로 부르세요.',w:'10초 이상 부르면 성공'},
-{n:'하이파이브 열 명',f:'화평',d:'five',p:'vio',t:20,h:'10명과 하이파이브하세요.',w:'20초 안에 10명 성공'}];
+{n:'몸으로 말해요',d:'whale',p:'gold',t:30,h:'성경 이야기를 말없이 몸으로만 표현하세요.',w:'30초 안에 맞히면 성공',q:['도전자만 제시어 보기',1,['노아의 방주','다윗과 골리앗','요나와 큰 물고기','모세와 갈라진 홍해','사자 굴 속의 다니엘','동방박사와 별','물 위를 걷는 베드로','뽕나무에 올라간 삭개오']]},
+{n:'칭찬 폭탄',d:'heart',p:'rose',t:20,h:'옆 사람을 3가지 칭찬하세요.',w:'20초 안에 3가지 성공'},
+{n:'가위바위보',d:'hand',p:'vio',h:'목사님 또는 지정한 사람과 대결하세요.',w:'3판 2선승이면 성공'},
+{n:'내 이름 삼행시',d:'scroll',p:'red',t:30,h:'자기 이름으로 삼행시를 지으세요.',w:'30초 안에 지으면 성공'},
+{n:'막내 삼행시',d:'baby',p:'teal',t:30,h:'우리 가족 중 가장 어린 사람 이름으로 축복하는 삼행시를 지으세요.',w:'30초 안에 지으면 성공'},
+{n:'감사 다섯',d:'candles',p:'blue',t:20,h:'올해 감사했던 일 5가지를 말하세요.',w:'20초 안에 5가지 성공'},
+{n:'수도 다섯',d:'globe',p:'gold',t:60,h:'나라와 수도 5개를 말하세요. “한국 수도 서울”',w:'1분 안에 5개 성공'},
+{n:'허밍 찬양',d:'bird',p:'teal',t:10,h:'찬양을 허밍으로 부르세요.',w:'10초 이상 부르면 성공'},
+{n:'하이파이브 열 명',d:'five',p:'vio',t:20,h:'10명과 하이파이브하세요.',w:'20초 안에 10명 성공'}];
 function rose(){let o='';const s=Math.PI/6,c=['#1f4fc4','#c81e3a','#0f8494','#7a3cab'];
 for(let i=0;i<12;i++){const a=i*30;o+=`<g transform="rotate(${a} 150 215)"><path d="M150 215L58 -130H242Z" fill="${i%2?'#16358f':'#8f1235'}"/><path d="M150 100C188 60 184 22 150 2 116 22 112 60 150 100Z" fill="${c[i%4]}"/><path d="M150 84C168 60 166 38 150 26 134 38 132 60 150 84Z" fill="${i%2?'#ffd257':'#f58aa8'}"/><circle cx="150" cy="-24" r="17" fill="#f3a51f"/><path d="M150 215L128 128Q150 96 172 128Z" fill="${i%2?'#3f86e8':'#ef5a4c'}"/></g>`}
 let st='';for(let i=0;i<16;i++)st+=pt(i%2?20:56,i*Math.PI/8-Math.PI/2,150,215)+' ';
@@ -181,8 +181,9 @@ function show(){const p=S.ph,up=p!='back';if(!up)ready();$('card').classList.tog
 $('seg').hidden=$('draw').hidden=up;$('r0').setAttribute('aria-pressed',!S.rep);$('r1').setAttribute('aria-pressed',!!S.rep);$('judge').hidden=p!='front';$('timer').hidden=p!='front'||!M[S.cur].t;$('redo').hidden=S.re>0;$('after').hidden=$('res').hidden=!(p=='ok'||p=='no');
 if(p=='ok'||p=='no'){$('res').className=p;$('res').innerHTML=p=='ok'?`<svg viewBox="40 60 190 140" aria-hidden="true"><g stroke="#22121f" stroke-width="5" stroke-linejoin="round"><path d="M80 126H186V194H80Z" fill="#c81e3a"/><path d="M70 108H196V132H70Z" fill="#e8364c"/><path d="M123 108H143V194H123Z" fill="#fffaf0"/><path d="M133 108C90 104 84 68 108 68S132 92 133 108C134 92 136 68 158 68S176 104 133 108Z" fill="#fffaf0"/></g></svg><h2>성공!</h2><p>마음에 드는 선물을 골라 바꾸세요. 이미 한 번 뺏긴 선물은 고를 수 없어요.</p>`:`<svg viewBox="40 60 190 140" aria-hidden="true"><g stroke="#22121f" stroke-width="5" stroke-linejoin="round"><path d="M80 126H186V194H80Z" fill="#c81e3a"/><path d="M70 108H196V132H70Z" fill="#e8364c"/><path d="M123 108H143V194H123Z" fill="#fffaf0"/><path d="M133 108C90 104 84 68 108 68S132 92 133 108C134 92 136 68 158 68S176 104 133 108Z" fill="#fffaf0"/></g></svg><h2>아쉬워요!</h2><p>원래 선물을 그대로 간직하세요.</p>`}
 $('score').textContent=`성공 ${S.ok}, 실패 ${S.no}, ${S.rep?'카드 9장':`남은 카드 ${S.deck.length}장`}`;save()}
+const FR=[['사랑','red'],['희락','gold'],['화평','blue'],['오래 참음','vio'],['자비','rose'],['양선','teal'],['충성','blue'],['온유','vio'],['절제','red']];
 const grape=p=>{const c=P[p];return `<svg viewBox="0 0 110 104" aria-hidden="true"><g stroke="#22121f" stroke-width="4" stroke-linejoin="round"><path d="M55 30C54 18 60 9 70 4" fill="none" stroke-width="6" stroke-linecap="round"/><path d="M52 28C40 8 20 8 8 18 16 34 34 40 52 28Z" fill="#5fc27a"/>${[[31,42],[55,38],[79,42],[43,61],[67,61],[55,82]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="14" fill="${c[i%2]}"/><circle cx="${x-4}" cy="${y-5}" r="3.4" fill="#fff" stroke="none"/>`).join('')}</g></svg>`};
-function ready(){if(S.nx==null){if(S.rep)S.nx=mix(pool().filter(i=>i!=S.cur))[0];else{if(!S.deck.length)S.deck=mix(pool());S.nx=S.deck[0]}}const c=M[S.nx];$('fr').innerHTML=`${grape(c.p)}<small>성령의 열매</small><b class="${c.f.length>2?'long':''}">${c.f}</b>`;$('back').setAttribute('aria-label',`성령의 열매 ${c.f} 카드 뒤집기`)}
+function ready(){if(S.nx==null||S.fx==null){if(!S.fb?.length)S.fb=mix(FR.map((_,i)=>i).filter(i=>i!=S.fx));S.fx=S.fb.shift()}if(S.nx==null){if(S.rep)S.nx=mix(pool().filter(i=>i!=S.cur))[0];else{if(!S.deck.length)S.deck=mix(pool());S.nx=S.deck[0]}}const[f,k]=FR[S.fx];$('fr').innerHTML=`${grape(k)}<small>성령의 열매</small><b class="${f.length>2?'long':''}">${f}</b>`;$('back').setAttribute('aria-label',`성령의 열매 ${f} 카드 뒤집기`)}
 function draw(){if(S.ph!='back')return;S.cur=S.nx;S.nx=null;S.deck=S.deck.filter(i=>i!=S.cur);S.ph='front';face();show();sfx('draw')}
 function end_(ok){stop();S.ph=ok?'ok':'no';S[S.ph]++;show();sfx(ok?'win':'lose');if(ok){$('conf').innerHTML=Array.from({length:44},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#ffc94a','#fff','#3f86e8','#ef5a4c','#38b7bd'][i%5]};--x:${Math.random()*120-60}px;animation-delay:${Math.random()*.6}s"></i>`).join('');setTimeout(()=>$('conf').innerHTML='',3400)}}
 $('back').onclick=$('draw').onclick=draw;
