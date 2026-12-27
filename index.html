@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#7d1028">
 <title>선물 교환 미션 카드</title>
-<meta name="description" content="선물 교환 파티용 모바일 미션 카드 뽑기 게임. 스테인드글라스 그림과 큰 글씨가 있는 카드 9장의 뒷면에 성령의 열매 이름이 보이고, 카드를 눌러 뒤집고, 타이머를 재고, 성공과 실패를 기록한다. 뽑은 카드를 빼거나 다시 나오게 고를 수 있다. 휴대폰과 큰 화면 모두에 맞는다. Mission card draw, party game, gift exchange, stained glass deck.">
+<meta name="description" content="선물 교환 파티용 모바일 미션 카드 뽑기 게임. 스테인드글라스 그림과 큰 글씨가 있는 별빛 아래 물음표 선물 상자가 그려진 카드 9장을 눌러 뒤집고, 타이머를 재고, 성공과 실패를 기록한다. 뽑은 카드를 빼거나 다시 나오게 고를 수 있다. 휴대폰과 큰 화면 모두에 맞는다. Mission card draw, party game, gift exchange, stained glass deck.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}
@@ -26,13 +26,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .under{position:absolute;inset:0;border-radius:26px;background:var(--deep);border:7px solid var(--paper);transform-origin:50% 100%}
 .under:nth-child(1){transform:rotate(-4deg)}.under:nth-child(2){transform:rotate(2.6deg);background:#1d3f9b}
 #card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
-#card.up{transform:rotateY(180deg)}
+#card.up{transform:rotateY(180deg)}#card.spin{transition-delay:.34s}
 .face{position:absolute;inset:0;width:100%;height:100%;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper);padding:9px;box-shadow:0 14px 0 -4px #35040f80}
 #back{display:block}
-#back svg{width:100%;height:100%;border-radius:18px;display:block}
-#fr{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);height:min(56%,270px);aspect-ratio:1;border-radius:50%;background:var(--paper);color:var(--ink);border:5px solid var(--lead);box-shadow:inset 0 0 0 8px var(--gold),inset 0 0 0 11px var(--lead);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding-bottom:10px}
-#back #fr svg{width:auto;height:27%;border-radius:0}#fr small{font-size:17px;font-weight:700;color:var(--red);line-height:1.2}
-#fr b{font-family:"Gowun Batang","AppleMyungjo",serif;font-size:60px;line-height:1.1;white-space:nowrap}#fr b.long{font-size:44px}
+#pane{display:block;height:100%;border-radius:18px;overflow:hidden}#back svg{width:100%;height:100%;display:block;overflow:visible}
 #tap{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);background:var(--paper);color:var(--ink);font-weight:700;font-size:18px;padding:9px 22px;border-radius:99px;white-space:nowrap}
 #front{transform:rotateY(180deg);color:var(--ink);display:flex;flex-direction:column;text-align:center}
 #art{position:relative;flex:1;min-height:150px;border:5px solid var(--lead);border-radius:50% 50% 14px 14px/38% 38% 14px 14px;overflow:hidden;background:var(--lead)}
@@ -78,7 +75,7 @@ main{max-width:1500px;gap:1.6vh}h1{font-size:max(26px,3.6vh)}#score{font-size:ma
 #stage{min-height:300px;max-height:none;margin:6px 12px 12px}.under:nth-child(1){transform:rotate(-1.2deg)}.under:nth-child(2){transform:rotate(1deg)}
 #front{flex-direction:row;align-items:stretch;gap:2vw;padding:14px}#art{flex:0 0 42%}#txt{flex:1;align-self:center;padding:0 1vw}
 h2{font-size:min(6vw,11.5vh)}#txt p{font-size:min(3.1vw,5.8vh)}#win{margin-top:2.4vh!important;padding:1.6vh 1vw}#hint{font-size:min(2.4vw,4.4vh);margin-top:1.6vh}
-#tap{font-size:max(20px,3.4vh);bottom:3.5%}#fr{top:44%;height:80%}#fr small{font-size:3.6vh}#fr b{font-size:13vh}#fr b.long{font-size:9.6vh}#ctl{min-height:0;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.big,#timer,#ctl .line{min-height:max(56px,8.5vh);font-size:max(21px,3.4vh)}
+#tap{font-size:max(20px,3.4vh);bottom:3.5%}#ctl{min-height:0;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.big,#timer,#ctl .line{min-height:max(56px,8.5vh);font-size:max(21px,3.4vh)}
 #res h2{font-size:min(9vw,15vh)}#res p{font-size:min(3vw,5vh)}#res svg{width:min(26%,34vh)}dialog{width:min(92%,820px);margin:auto;border-radius:24px}#list button{font-size:20px}}
 @media(prefers-reduced-motion:reduce){#card{transition:none}#res{animation:none}#conf{display:none}}
 </style>
@@ -128,12 +125,7 @@ const M=[
 {n:'수도 다섯',d:'globe',p:'gold',t:60,h:'나라와 수도 5개를 말하세요. “한국 수도 서울”',w:'1분 안에 5개 성공'},
 {n:'허밍 찬양',d:'bird',p:'teal',t:10,h:'찬양을 허밍으로 부르세요.',w:'10초 이상 부르면 성공'},
 {n:'하이파이브 열 명',d:'five',p:'vio',t:20,h:'10명과 하이파이브하세요.',w:'20초 안에 10명 성공'}];
-function rose(){let o='';const s=Math.PI/6,c=['#1f4fc4','#c81e3a','#0f8494','#7a3cab'];
-for(let i=0;i<12;i++){const a=i*30;o+=`<g transform="rotate(${a} 150 215)"><path d="M150 215L58 -130H242Z" fill="${i%2?'#16358f':'#8f1235'}"/><path d="M150 100C188 60 184 22 150 2 116 22 112 60 150 100Z" fill="${c[i%4]}"/><path d="M150 84C168 60 166 38 150 26 134 38 132 60 150 84Z" fill="${i%2?'#ffd257':'#f58aa8'}"/><circle cx="150" cy="-24" r="17" fill="#f3a51f"/><path d="M150 215L128 128Q150 96 172 128Z" fill="${i%2?'#3f86e8':'#ef5a4c'}"/></g>`}
-let st='';for(let i=0;i<16;i++)st+=pt(i%2?20:56,i*Math.PI/8-Math.PI/2,150,215)+' ';
-return `<g stroke="#22121f" stroke-width="4" stroke-linejoin="round"><rect x="-200" y="-200" width="700" height="900" fill="#4d0718"/>${o}<circle cx="150" cy="215" r="62" fill="#16358f"/><polygon points="${st}" fill="#ffe59a"/><circle cx="150" cy="215" r="13" fill="#fffaf0"/></g>`}
-$('back').innerHTML=`<svg viewBox="0 0 300 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rose()}</svg><span id="fr"></span><span id="tap">눌러서 뒤집기</span>`;
-$('bg').setAttribute('viewBox','0 65 300 300');$('bg').innerHTML=rose();
+$('back').innerHTML=`<span id="pane"><svg id="sc" viewBox="0 0 300 430" aria-hidden="true"></svg></span><span id="tap">눌러서 뒤집기</span>`;
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pool=()=>M.map((_,i)=>i);
 const fresh=()=>({v:2,deck:mix(pool()),cur:null,ph:'back',re:0,ok:0,no:0});
@@ -181,10 +173,27 @@ function show(){const p=S.ph,up=p!='back';if(!up)ready();$('card').classList.tog
 $('seg').hidden=$('draw').hidden=up;$('r0').setAttribute('aria-pressed',!S.rep);$('r1').setAttribute('aria-pressed',!!S.rep);$('judge').hidden=p!='front';$('timer').hidden=p!='front'||!M[S.cur].t;$('redo').hidden=S.re>0;$('after').hidden=$('res').hidden=!(p=='ok'||p=='no');
 if(p=='ok'||p=='no'){$('res').className=p;$('res').innerHTML=p=='ok'?`<svg viewBox="40 60 190 140" aria-hidden="true"><g stroke="#22121f" stroke-width="5" stroke-linejoin="round"><path d="M80 126H186V194H80Z" fill="#c81e3a"/><path d="M70 108H196V132H70Z" fill="#e8364c"/><path d="M123 108H143V194H123Z" fill="#fffaf0"/><path d="M133 108C90 104 84 68 108 68S132 92 133 108C134 92 136 68 158 68S176 104 133 108Z" fill="#fffaf0"/></g></svg><h2>성공!</h2><p>마음에 드는 선물을 골라 바꾸세요. 이미 한 번 뺏긴 선물은 고를 수 없어요.</p>`:`<svg viewBox="40 60 190 140" aria-hidden="true"><g stroke="#22121f" stroke-width="5" stroke-linejoin="round"><path d="M80 126H186V194H80Z" fill="#c81e3a"/><path d="M70 108H196V132H70Z" fill="#e8364c"/><path d="M123 108H143V194H123Z" fill="#fffaf0"/><path d="M133 108C90 104 84 68 108 68S132 92 133 108C134 92 136 68 158 68S176 104 133 108Z" fill="#fffaf0"/></g></svg><h2>아쉬워요!</h2><p>원래 선물을 그대로 간직하세요.</p>`}
 $('score').textContent=`성공 ${S.ok}, 실패 ${S.no}, ${S.rep?'카드 9장':`남은 카드 ${S.deck.length}장`}`;save()}
-const FR=[['사랑','red'],['희락','gold'],['화평','blue'],['오래 참음','vio'],['자비','rose'],['양선','teal'],['충성','blue'],['온유','vio'],['절제','red']];
-const grape=p=>{const c=P[p];return `<svg viewBox="0 0 110 104" aria-hidden="true"><g stroke="#22121f" stroke-width="4" stroke-linejoin="round"><path d="M55 30C54 18 60 9 70 4" fill="none" stroke-width="6" stroke-linecap="round"/><path d="M52 28C40 8 20 8 8 18 16 34 34 40 52 28Z" fill="#5fc27a"/>${[[31,42],[55,38],[79,42],[43,61],[67,61],[55,82]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="14" fill="${c[i%2]}"/><circle cx="${x-4}" cy="${y-5}" r="3.4" fill="#fff" stroke="none"/>`).join('')}</g></svg>`};
-function ready(){if(S.nx==null||S.fx==null){if(!S.fb?.length)S.fb=mix(FR.map((_,i)=>i).filter(i=>i!=S.fx));S.fx=S.fb.shift()}if(S.nx==null){if(S.rep)S.nx=mix(pool().filter(i=>i!=S.cur))[0];else{if(!S.deck.length)S.deck=mix(pool());S.nx=S.deck[0]}}const[f,k]=FR[S.fx];$('fr').innerHTML=`${grape(k)}<small>성령의 열매</small><b class="${f.length>2?'long':''}">${f}</b>`;$('back').setAttribute('aria-label',`성령의 열매 ${f} 카드 뒤집기`)}
-function draw(){if(S.ph!='back')return;S.cur=S.nx;S.nx=null;S.deck=S.deck.filter(i=>i!=S.cur);S.ph='front';face();show();sfx('draw')}
+const rnd=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const SKY=[['#16358f','#1f4fc4','#512583','#0b5872','#3f86e8'],['#512583','#7a3cab','#8f1235','#16358f','#a868d0'],['#8f1235','#4d0718','#c81e3a','#512583','#e0457b'],['#0b5872','#0f8494','#16358f','#38b7bd','#1f4fc4']];
+function sky(R,C){let o='',a=95+R()*8,last='';const X=150,Y=92,P=(r,d)=>pt(r,d*Math.PI/180,X,Y),end=a+360;
+while(a<end-4){let b=Math.min(end,a+11+R()*13);if(end-b<8)b=end;let r=0;for(const q of[62+R()*50,150+R()*70,260+R()*90,1100]){let c;do c=C[R()*C.length|0];while(c==last);last=c;o+=`<polygon points="${P(r,a)} ${P(q,a)} ${P(q,b)} ${P(r,b)}" fill="${c}"/>`;r=q}a=b}return o}
+function scene(seed){const R=rnd(seed),pk=l=>l[R()*l.length|0],C=pk(SKY),[H1,H2]=pk([['#0f8494','#0b5872'],['#7a3cab','#512583'],['#c81e3a','#8f1235'],['#3f86e8','#1f4fc4']]),[B,BD,RB]=pk([['#e8364c','#a8163a','#ffd257'],['#2f7fd6','#16358f','#ffd257'],['#7a3cab','#512583','#f58aa8'],['#0f8494','#0b5872','#ef5a4c'],['#e0457b','#a82464','#8edbd4']]);
+const house=(x,y,w,h,k)=>`<path d="M${x} ${y}V${y-h}H${x+w}V${y}Z" fill="${pk(['#e9b77a','#fff0c2','#f0c070'])}"/>${k?`<path d="M${x} ${y-h}A${w/2} ${w/2} 0 0 1 ${x+w} ${y-h}Z" fill="${pk(['#ef5a4c','#38b7bd','#a868d0'])}"/>`:''}<path d="M${x+w/2-5} ${y-h+22}V${y-h+13}A5 5 0 0 1 ${x+w/2+5} ${y-h+13}V${y-h+22}Z" fill="#ffc94a"/>`;
+const side=R()<.5,dx=side?62:238,dy=150+R()*34;let st='';for(let i=0;i<7;i++){const x=(i%2?205:12)+R()*85,y=14+R()*110,r=3+R()*3;st+=`<path d="M${x} ${y-r*2}L${x+r*.6} ${y-r*.6}L${x+r*2} ${y}L${x+r*.6} ${y+r*.6}L${x} ${y+r*2}L${x-r*.6} ${y+r*.6}L${x-r*2} ${y}L${x-r*.6} ${y-r*.6}Z" fill="#fff3b8" stroke-width="2"/>`}
+return `<g stroke="#22121f" stroke-width="3.4" stroke-linejoin="round">${sky(R,C)}${st}
+<path d="M150 92L44 330H104Z" fill="#f3a51f"/><path d="M150 92L104 330H196Z" fill="#ffe59a"/><path d="M150 92L196 330H256Z" fill="#f3a51f"/><path d="M122 218L178 218" /><path d="M94 218L122 218M178 218L206 218" fill="none"/>
+<path d="M-900 330C-400 270 -100 262 40 292C110 306 190 306 260 292C400 262 700 270 1200 330V900H-900Z" fill="${H1}"/>
+${house(-34,296,30,30,0)}${house(2,298,28,44,1)}${house(28,302,30,28,0)}${house(242,302,28,30,0)}${house(268,298,30,48,1)}${house(300,296,28,28,0)}
+<path d="M-900 372C-300 300 0 316 150 346C300 316 600 300 1200 372V900H-900Z" fill="${H2}"/>
+<path d="M150 18L159 72 184 58 170 83 212 92 170 101 184 126 159 112 150 186 141 112 116 126 130 101 88 92 130 83 116 58 141 72Z" fill="#fffaf0"/><path d="M150 18L141 72 116 58 130 83 88 92 130 101 116 126 141 112 150 186Z" fill="#ffc94a"/>
+<g transform="translate(${dx} ${dy.toFixed(0)}) scale(${side?1.05:-1.05} 1.05)"><path d="M-2 4C-20-6-30-18-28-32C-10-28 4-14 8 4Z" fill="#dff4ff"/><path d="M-30 6C-14 12-4 12 8 6C16 0 20-6 27-5L36-1 28 4C23 19 6 26-10 20L-36 23-25 14Z" fill="#fffaf0"/><path d="M-9 9C-17-8-10-25 6-36C12-20 14-6 9 9Z" fill="#fffaf0"/><circle cx="25" cy="0" r="1.6" fill="#22121f" stroke="none"/><path d="M35 0C42 2 46 7 47 13" fill="none" stroke-width="2.4"/><path d="M41 3C46-3 51-3 54 0C51 5 46 6 41 3ZM45 9C51 7 55 10 56 14C51 16 47 14 45 9Z" fill="#5fc27a" stroke-width="2"/></g>
+<path d="M82 280H218V362H82Z" fill="${B}"/><path d="M176 280H218V362H176Z" fill="${BD}"/><path d="M138 280H162V362H138Z" fill="${RB}"/><path d="M72 256H228V284H72Z" fill="${B}"/><path d="M180 256H228V284H180Z" fill="${BD}"/><path d="M136 256H164V284H136Z" fill="${RB}"/>
+<path d="M150 256C96 256 80 212 112 208C138 206 148 234 150 256ZM150 256C204 256 220 212 188 208C162 206 152 234 150 256Z" fill="${RB}"/><path d="M142 246H158V260H142Z" fill="${RB}"/>
+<circle cx="150" cy="322" r="31" fill="#fffaf0"/><path d="M138 314C137 300 164 298 164 314C164 324 150 324 150 334" fill="none" stroke="#c81e3a" stroke-width="7.5" stroke-linecap="round"/><circle cx="150" cy="345" r="4.4" fill="#c81e3a" stroke="none"/></g>`}
+$('bg').setAttribute('viewBox','0 65 300 300');$('bg').innerHTML=`<g stroke="#22121f" stroke-width="3">${sky(rnd(7),SKY[2])}</g>`;
+const paint=()=>$('sc').innerHTML=scene(Math.random()*2**31);
+function ready(){if(S.nx==null){if(S.rep)S.nx=mix(pool().filter(i=>i!=S.cur))[0];else{if(!S.deck.length)S.deck=mix(pool());S.nx=S.deck[0]}}paint()}
+function draw(){if(S.ph!='back')return;S.cur=S.nx;S.nx=null;S.deck=S.deck.filter(i=>i!=S.cur);S.ph='front';face();const cd=$('card');cd.classList.add('spin');for(let i=1;i<6;i++)setTimeout(paint,i*60);setTimeout(()=>cd.classList.remove('spin'),1150);show();sfx('draw')}
 function end_(ok){stop();S.ph=ok?'ok':'no';S[S.ph]++;show();sfx(ok?'win':'lose');if(ok){$('conf').innerHTML=Array.from({length:44},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#ffc94a','#fff','#3f86e8','#ef5a4c','#38b7bd'][i%5]};--x:${Math.random()*120-60}px;animation-delay:${Math.random()*.6}s"></i>`).join('');setTimeout(()=>$('conf').innerHTML='',3400)}}
 $('back').onclick=$('draw').onclick=draw;
 $('pass').onclick=()=>end_(1);$('fail').onclick=()=>end_(0);
